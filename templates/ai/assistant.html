@@ -2,17 +2,17 @@
 
 {% block content %}
 <div class="container-fluid py-3">
-    <!-- Top Bar: Title & Stats Header -->
+    <!-- Top Bar: Title & Action Header -->
     <div class="row align-items-center mb-3">
         <div class="col-md-7">
             <div class="d-flex align-items-center gap-2">
-                <div class="avatar-sm bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
-                    <i class="mdi mdi-robot-excited-outline fs-24"></i>
+                <div class="avatar-sm bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
+                    <i class="mdi mdi-robot-outline fs-22"></i>
                 </div>
                 <div>
-                    <h4 class="mb-0 fw-bold">ClientOS AI Copilot</h4>
+                    <h4 class="mb-0 fw-bold">ClientOS AI</h4>
                     <p class="text-muted mb-0 fs-12">
-                        Real-time RAG Intelligence powered by <span class="badge bg-dark text-white px-2 py-0.5">Groq Cloud</span> • Connected to Live Database
+                        CRM Intelligence Assistant &bull; Live Database Integration
                     </p>
                 </div>
             </div>
@@ -63,7 +63,7 @@
                             <span class="text-muted fs-11 text-uppercase fw-semibold d-block">Closed Orders</span>
                             <h5 class="fw-bold mb-0 text-info" id="statTodayOrders">Loading...</h5>
                         </div>
-                        <i class="mdi mdi-check-decagram-outline fs-24 text-info opacity-50"></i>
+                        <i class="mdi mdi-check-circle-outline fs-24 text-info opacity-50"></i>
                     </div>
                 </div>
             </div>
@@ -84,8 +84,7 @@
     </div>
 
     <!-- Main Chat Container -->
-    <div class="card shadow-sm border-0" style="min-height: 600px;">
-        <!-- Card Body: Message Stream -->
+    <div class="card shadow-sm border" style="min-height: 600px;">
         <div class="card-body d-flex flex-column p-0" style="height: calc(100vh - 310px); min-height: 480px;">
             <!-- Message History Container -->
             <div class="chat-conversation p-3 flex-grow-1 overflow-auto" id="chatStream" style="scroll-behavior: smooth;">
@@ -94,20 +93,20 @@
                     <div class="avatar-xs rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">
                         <i class="mdi mdi-robot fs-16"></i>
                     </div>
-                    <div class="card border-0 bg-light p-3 shadow-none mb-0" style="max-width: 85%; border-radius: 12px;">
+                    <div class="card border bg-light p-3 shadow-none mb-0" style="max-width: 85%; border-radius: 10px;">
                         <div class="fw-semibold text-primary fs-12 mb-1">
-                            <i class="mdi mdi-sparkles me-1"></i>ClientOS Copilot • Live RAG Active
+                            ClientOS AI
                         </div>
                         <div class="fs-14 text-dark ai-msg-content">
-                            Hello! I am your <strong>ClientOS AI Copilot</strong>. I have direct, real-time access to the CRM database via Groq.
+                            Hello. I am <strong>ClientOS AI</strong>. I have direct access to the live CRM database.
                             <br><br>
-                            You can ask me questions such as:
+                            You can ask questions such as:
                             <ul class="mb-0 ps-3 mt-1">
-                                <li><em>"What is the report today?"</em></li>
-                                <li><em>"How much did we earn today?"</em></li>
-                                <li><em>"Who is the top sales representative this month?"</em></li>
-                                <li><em>"What follow-ups are pending for today?"</em></li>
-                                <li><em>"Give me a breakdown of today's closed orders."</em></li>
+                                <li><em>What is the report today?</em></li>
+                                <li><em>How much did we earn today?</em></li>
+                                <li><em>Who is the top sales representative this month?</em></li>
+                                <li><em>What follow-ups are pending for today?</em></li>
+                                <li><em>Give me a breakdown of today's closed orders.</em></li>
                             </ul>
                         </div>
                         <div class="text-muted fs-11 mt-1 text-end">Just now</div>
@@ -115,23 +114,23 @@
                 </div>
             </div>
 
-            <!-- Quick Suggestion Pills -->
+            <!-- Quick Suggestion Pills (No Emojis) -->
             <div class="px-3 py-2 bg-light border-top border-bottom d-flex align-items-center gap-1.5 overflow-auto text-nowrap">
-                <span class="fs-12 text-muted fw-semibold me-1"><i class="mdi mdi-lightning-bolt text-warning"></i> Quick:</span>
+                <span class="fs-12 text-muted fw-semibold me-1">Quick:</span>
                 <button type="button" class="btn btn-sm btn-white border rounded-pill fs-12 px-2.5 py-1 quick-prompt-btn">
-                    📊 What is the report today?
+                    What is the report today?
                 </button>
                 <button type="button" class="btn btn-sm btn-white border rounded-pill fs-12 px-2.5 py-1 quick-prompt-btn">
-                    💰 How much did we earn today?
+                    How much did we earn today?
                 </button>
                 <button type="button" class="btn btn-sm btn-white border rounded-pill fs-12 px-2.5 py-1 quick-prompt-btn">
-                    🏆 Who is the top sales rep?
+                    Who is the top sales rep?
                 </button>
                 <button type="button" class="btn btn-sm btn-white border rounded-pill fs-12 px-2.5 py-1 quick-prompt-btn">
-                    📅 What are the pending follow-ups today?
+                    What are the pending follow-ups today?
                 </button>
                 <button type="button" class="btn btn-sm btn-white border rounded-pill fs-12 px-2.5 py-1 quick-prompt-btn">
-                    👥 Summarize today's leads
+                    Summarize today's leads
                 </button>
             </div>
 
@@ -139,7 +138,7 @@
             <div class="p-3 bg-white border-top">
                 <form id="chatForm" class="d-flex align-items-center gap-2">
                     <div class="position-relative flex-grow-1">
-                        <input type="text" id="userInput" class="form-control form-control-lg fs-14 py-2.5 ps-3 pe-5 rounded-pill border" placeholder="Ask anything about today's reports, earnings, sales, leads, clients..." autocomplete="off" required>
+                        <input type="text" id="userInput" class="form-control form-control-lg fs-14 py-2.5 ps-3 pe-5 rounded-pill border" placeholder="Ask about today's reports, earnings, sales, leads, clients..." autocomplete="off" required>
                     </div>
                     <button type="submit" id="btnSend" class="btn btn-primary rounded-pill px-4 py-2.5 d-flex align-items-center gap-1.5 flex-shrink-0">
                         <span class="fw-semibold">Send</span>
@@ -175,13 +174,13 @@
 .user-msg-bubble {
     background: #0d6efd;
     color: #ffffff;
-    border-radius: 14px 14px 2px 14px;
+    border-radius: 12px 12px 2px 12px;
     max-width: 75%;
 }
 .ai-msg-bubble {
     background: #f8fafc;
     color: #1e293b;
-    border-radius: 14px 14px 14px 2px;
+    border-radius: 12px 12px 12px 2px;
     max-width: 88%;
     border: 1px solid #e2e8f0;
 }
@@ -234,7 +233,6 @@ document.addEventListener("DOMContentLoaded", function () {
     loadQuickStats();
     btnRefreshStats.addEventListener("click", loadQuickStats);
 
-    // Scroll to bottom helper
     function scrollToBottom() {
         chatStream.scrollTop = chatStream.scrollHeight;
     }
@@ -254,13 +252,10 @@ document.addEventListener("DOMContentLoaded", function () {
         scrollToBottom();
     }
 
-    // Append AI Message Bubble
+    // Append AI Message Bubble (No technical model name or latency badge shown)
     function appendAiMessage(rawMarkdown, metadata = {}) {
         const timeNow = metadata.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const modelName = metadata.model || "Groq LLM";
-        const latency = metadata.latency_seconds ? ` • ${metadata.latency_seconds}s` : "";
 
-        // Parse markdown using marked
         let formattedHtml = rawMarkdown;
         try {
             if (typeof marked !== "undefined") {
@@ -278,10 +273,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
             <div class="ai-msg-bubble p-3 shadow-sm mb-0">
                 <div class="d-flex align-items-center justify-content-between mb-1 border-bottom pb-1">
-                    <span class="fw-semibold text-primary fs-11">
-                        <i class="mdi mdi-check-decagram text-success me-1"></i>ClientOS Copilot
-                    </span>
-                    <span class="badge bg-light text-muted border fs-10">${modelName}${latency}</span>
+                    <span class="fw-semibold text-primary fs-11">ClientOS AI</span>
                 </div>
                 <div class="fs-14 ai-msg-content">${formattedHtml}</div>
                 <div class="text-muted fs-11 mt-1 text-end">${timeNow}</div>
@@ -291,7 +283,6 @@ document.addEventListener("DOMContentLoaded", function () {
         scrollToBottom();
     }
 
-    // Append Typing Indicator
     function showTypingIndicator() {
         const div = document.createElement("div");
         div.id = "typingIndicator";
@@ -300,10 +291,10 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="avatar-xs rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">
                 <i class="mdi mdi-robot fs-16"></i>
             </div>
-            <div class="card border-0 bg-light p-2.5 shadow-none mb-0 rounded-pill">
+            <div class="card border bg-light p-2 shadow-none mb-0 rounded-pill">
                 <div class="d-flex align-items-center gap-2 px-2 text-muted fs-12">
-                    <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
-                    <span>Analyzing CRM database & compiling answer...</span>
+                    <span class="spinner-border spinner-border-sm text-primary" role="status" style="width: 14px; height: 14px;"></span>
+                    <span>Analyzing CRM database...</span>
                 </div>
             </div>
         `;
@@ -316,13 +307,11 @@ document.addEventListener("DOMContentLoaded", function () {
         if (ind) ind.remove();
     }
 
-    // Escape HTML helper
     function escapeHtml(text) {
         const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
         return text.replace(/[&<>"']/g, m => map[m]);
     }
 
-    // Send Message Handler
     function sendMessage(text) {
         const query = text.trim();
         if (!query) return;
@@ -351,13 +340,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (data.success) {
                 appendAiMessage(data.response, {
-                    model: data.model,
-                    latency_seconds: data.latency_seconds,
                     timestamp: data.timestamp
                 });
                 conversationHistory.push({ role: "assistant", content: data.response });
             } else {
-                appendAiMessage(`⚠️ **Error:** ${data.message || data.response || "Failed to retrieve response."}`);
+                appendAiMessage(`[Error] ${data.message || data.response || "Failed to retrieve response."}`);
             }
         })
         .catch(err => {
@@ -365,7 +352,7 @@ document.addEventListener("DOMContentLoaded", function () {
             userInput.disabled = false;
             btnSend.disabled = false;
             userInput.focus();
-            appendAiMessage(`⚠️ **Network Error:** Could not contact the server (${err.message}).`);
+            appendAiMessage(`[Network Error] Could not contact the server (${err.message}).`);
         });
     }
 
@@ -377,8 +364,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Quick prompt pills
     document.querySelectorAll(".quick-prompt-btn").forEach(btn => {
         btn.addEventListener("click", function () {
-            const prompt = this.textContent.trim().replace(/^[^\w]+/, "").trim();
-            sendMessage(prompt);
+            sendMessage(this.textContent.trim());
         });
     });
 
@@ -391,12 +377,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="avatar-xs rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">
                         <i class="mdi mdi-robot fs-16"></i>
                     </div>
-                    <div class="card border-0 bg-light p-3 shadow-none mb-0" style="max-width: 85%; border-radius: 12px;">
+                    <div class="card border bg-light p-3 shadow-none mb-0" style="max-width: 85%; border-radius: 10px;">
                         <div class="fw-semibold text-primary fs-12 mb-1">
-                            <i class="mdi mdi-sparkles me-1"></i>ClientOS Copilot • Live RAG Active
+                            ClientOS AI
                         </div>
                         <div class="fs-14 text-dark">
-                            Chat cleared. How can I help you today?
+                            Chat cleared. How can I assist you?
                         </div>
                     </div>
                 </div>

@@ -1,33 +1,26 @@
-<!-- Floating AI Chatbot Widget (Groq RAG Copilot) -->
-<div id="floatingAiWidget" style="position: fixed; bottom: 24px; right: 24px; z-index: 1045;">
-    <!-- Floating Trigger Button -->
-    <button type="button" id="btnToggleAiFloat" class="btn btn-primary rounded-pill shadow-lg d-flex align-items-center gap-2 px-3 py-2.5" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); border: none; box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45) !important; transition: all 0.25s ease;" title="Ask ClientOS AI Copilot">
-        <div class="position-relative">
-            <i class="mdi mdi-robot-excited-outline fs-20 text-white"></i>
-            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle" style="margin-top: -2px; margin-left: -2px;">
-                <span class="visually-hidden">Live</span>
-            </span>
-        </div>
-        <span class="fw-semibold text-white fs-13 d-none d-sm-inline">Ask CRM AI</span>
+<!-- Floating AI Chatbot Widget -->
+<div id="floatingAiWidget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1045;">
+    <!-- Floating Trigger Button (No Glow, Clean CRM Style) -->
+    <button type="button" id="btnToggleAiFloat" class="btn btn-primary rounded-pill shadow-sm d-flex align-items-center gap-2 px-3 py-2" style="background-color: #0d6efd; border: 1px solid #0b5ed7;" title="ClientOS AI">
+        <i class="mdi mdi-robot-outline fs-18 text-white"></i>
+        <span class="fw-semibold text-white fs-13 d-none d-sm-inline">ClientOS AI</span>
     </button>
 
     <!-- Floating Chat Window Card -->
-    <div id="aiFloatingCard" class="card shadow-lg border-0 d-none" style="position: absolute; bottom: 60px; right: 0; width: 380px; max-width: calc(100vw - 32px); height: 530px; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.25) !important;">
+    <div id="aiFloatingCard" class="card shadow border d-none" style="position: absolute; bottom: 54px; right: 0; width: 380px; max-width: calc(100vw - 32px); height: 520px; border-radius: 12px; overflow: hidden;">
         <!-- Header -->
-        <div class="card-header text-white py-2.5 px-3 d-flex align-items-center justify-content-between border-0" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);">
+        <div class="card-header bg-primary text-white py-2.5 px-3 d-flex align-items-center justify-content-between border-0">
             <div class="d-flex align-items-center gap-2">
-                <div class="avatar-xs rounded-circle bg-white text-primary d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">
-                    <i class="mdi mdi-robot fs-16"></i>
+                <div class="avatar-xs rounded-circle bg-white text-primary d-flex align-items-center justify-content-center" style="width: 26px; height: 26px;">
+                    <i class="mdi mdi-robot fs-15"></i>
                 </div>
                 <div>
-                    <h6 class="mb-0 fw-bold fs-13 text-white">ClientOS Copilot</h6>
-                    <small class="text-white-50 fs-10 d-block" style="margin-top: -2px;">
-                        <span class="text-success fw-bold">●</span> Groq RAG • Live Database
-                    </small>
+                    <h6 class="mb-0 fw-bold fs-13 text-white">ClientOS AI</h6>
+                    <small class="text-white-50 fs-11 d-block" style="margin-top: -2px;">CRM Assistant</small>
                 </div>
             </div>
             <div class="d-flex align-items-center gap-1">
-                <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-sm btn-icon text-white p-1" title="Open Fullscreen Assistant">
+                <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-sm btn-icon text-white p-1" title="Open Fullscreen">
                     <i class="mdi mdi-open-in-new fs-15"></i>
                 </a>
                 <button type="button" class="btn btn-sm btn-icon text-white p-1" id="btnCloseAiFloat" aria-label="Close">
@@ -43,33 +36,33 @@
                     <i class="mdi mdi-robot fs-13"></i>
                 </div>
                 <div class="bg-white p-2 rounded shadow-sm border" style="max-width: 88%;">
-                    <div class="fw-semibold text-primary fs-11 mb-0.5">Live CRM AI</div>
-                    Hi! Ask me anything about today's reports, earnings, sales orders, followups, or leads.
+                    <div class="fw-semibold text-primary fs-11 mb-0.5">ClientOS AI</div>
+                    Hello. Ask me about today's report, earnings, sales orders, followups, or leads.
                 </div>
             </div>
         </div>
 
-        <!-- Quick Prompts Strip -->
+        <!-- Quick Prompts Strip (No Emojis) -->
         <div class="px-2 py-1.5 bg-light border-top border-bottom d-flex align-items-center gap-1 overflow-auto text-nowrap" style="font-size: 11px;">
             <button type="button" class="btn btn-xs btn-white border rounded-pill py-0.5 px-2 float-quick-btn">
-                📊 Today's report?
+                Today's Report
             </button>
             <button type="button" class="btn btn-xs btn-white border rounded-pill py-0.5 px-2 float-quick-btn">
-                💰 Today's earnings?
+                Today's Earnings
             </button>
             <button type="button" class="btn btn-xs btn-white border rounded-pill py-0.5 px-2 float-quick-btn">
-                🏆 Top sales rep?
+                Top Sales Rep
             </button>
             <button type="button" class="btn btn-xs btn-white border rounded-pill py-0.5 px-2 float-quick-btn">
-                📅 Pending followups?
+                Pending Follow-ups
             </button>
         </div>
 
         <!-- Chat Input Footer -->
         <div class="card-footer p-2 bg-white border-top">
             <form id="aiFloatForm" class="d-flex align-items-center gap-1.5">
-                <input type="text" id="aiFloatInput" class="form-control form-control-sm rounded-pill fs-12 px-3 border" placeholder="Ask about today's report, sales, leads..." autocomplete="off" required>
-                <button type="submit" id="btnAiFloatSend" class="btn btn-sm btn-primary rounded-circle d-flex align-items-center justify-content-center p-0 flex-shrink-0" style="width: 32px; height: 32px; background: #4f46e5; border: none;">
+                <input type="text" id="aiFloatInput" class="form-control form-control-sm rounded-pill fs-12 px-3 border" placeholder="Ask about report, sales, leads..." autocomplete="off" required>
+                <button type="submit" id="btnAiFloatSend" class="btn btn-sm btn-primary rounded-circle d-flex align-items-center justify-content-center p-0 flex-shrink-0" style="width: 32px; height: 32px; border: none;">
                     <i class="mdi mdi-send fs-13 text-white"></i>
                 </button>
             </form>
@@ -173,14 +166,14 @@
                 appendAi(data.response);
                 history.push({role: "assistant", content: data.response});
             } else {
-                appendAi("⚠️ " + (data.message || data.response || "Error contacting AI."));
+                appendAi("[Error] " + (data.message || data.response || "Failed to retrieve response."));
             }
         })
         .catch(function(err) {
             hideLoading();
             input.disabled = false;
             btnSend.disabled = false;
-            appendAi("⚠️ Network error: " + err.message);
+            appendAi("[Network Error] " + err.message);
         });
     }
 
@@ -191,7 +184,7 @@
 
     document.querySelectorAll(".float-quick-btn").forEach(function(b) {
         b.addEventListener("click", function() {
-            var txt = this.textContent.trim().replace(/^[^\w]+/, "").trim();
+            var txt = this.textContent.trim();
             sendQuery(txt);
         });
     });
