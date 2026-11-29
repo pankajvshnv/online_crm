@@ -13,6 +13,8 @@ DB_PORT = int(os.getenv("DB_PORT", 3306))
 DB_USER = os.getenv("DB_USER", "root")
 DB_PASSWORD = os.getenv("DB_PASSWORD", "")
 DB_NAME = os.getenv("DB_NAME", "online_crm")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 
 class Config:
@@ -22,6 +24,8 @@ class Config:
     DB_USER = DB_USER
     DB_PASSWORD = DB_PASSWORD
     DB_NAME = DB_NAME
+    GROQ_API_KEY = GROQ_API_KEY
+    GROQ_MODEL = GROQ_MODEL
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     SEND_FILE_MAX_AGE_DEFAULT = 0

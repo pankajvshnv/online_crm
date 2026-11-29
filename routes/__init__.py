@@ -28,6 +28,7 @@ from routes.calling_history import calling_history_routes
 from routes.search import search_routes
 from routes.handbook import handbook_routes
 from routes.live_alerts import live_alerts_routes
+from routes.ai_chat import ai_chat_routes
 
 # Reports
 from routes.lead_report import lead_report_routes
@@ -95,6 +96,7 @@ def init_routes(app):
     search_routes(app)
     handbook_routes(app)
     live_alerts_routes(app)
+    ai_chat_routes(app)
 
     # Reports
     lead_report_routes(app)

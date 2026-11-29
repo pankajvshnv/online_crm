@@ -1,3 +1,25 @@
+
+# 1. Open Terminal and go to the project folder
+cd /Users/pankajvshnv/online_crm-main
+
+# 2. Activate the virtual environment
+source venv/bin/activate
+
+# 3. Start the application
+python app.py
+
+
+
+🚀 Starting CRM on http://0.0.0.0:5055 (debug=True)
+ * Running on http://127.0.0.1:5055
+
+
+
+
+
+
+
+
 # 🚀 ClientOS - Online CRM System
 
 A lightweight, clean Customer Relationship Management (CRM) system built with **Python**, **Flask**, and **MySQL**.

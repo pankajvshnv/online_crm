@@ -1,0 +1,408 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid py-3">
+    <!-- Top Bar: Title & Stats Header -->
+    <div class="row align-items-center mb-3">
+        <div class="col-md-7">
+            <div class="d-flex align-items-center gap-2">
+                <div class="avatar-sm bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+                    <i class="mdi mdi-robot-excited-outline fs-24"></i>
+                </div>
+                <div>
+                    <h4 class="mb-0 fw-bold">ClientOS AI Copilot</h4>
+                    <p class="text-muted mb-0 fs-12">
+                        Real-time RAG Intelligence powered by <span class="badge bg-dark text-white px-2 py-0.5">Groq Cloud</span> • Connected to Live Database
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 text-md-end mt-2 mt-md-0">
+            <button type="button" class="btn btn-sm btn-outline-danger me-1" id="btnClearChat">
+                <i class="mdi mdi-trash-can-outline me-1"></i>Clear Chat
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-primary" id="btnRefreshStats">
+                <i class="mdi mdi-refresh me-1"></i>Refresh Data
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Live Metrics Banner -->
+    <div class="row g-2 mb-3" id="quickMetricsRow">
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 border-start border-primary border-4 mb-0">
+                <div class="card-body p-2.5">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="text-muted fs-11 text-uppercase fw-semibold d-block">Today's Earnings</span>
+                            <h5 class="fw-bold mb-0 text-primary" id="statTodaySales">Loading...</h5>
+                        </div>
+                        <i class="mdi mdi-currency-inr fs-24 text-primary opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 border-start border-success border-4 mb-0">
+                <div class="card-body p-2.5">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="text-muted fs-11 text-uppercase fw-semibold d-block">Today's Leads</span>
+                            <h5 class="fw-bold mb-0 text-success" id="statTodayLeads">Loading...</h5>
+                        </div>
+                        <i class="mdi mdi-account-multiple-plus-outline fs-24 text-success opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 border-start border-info border-4 mb-0">
+                <div class="card-body p-2.5">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="text-muted fs-11 text-uppercase fw-semibold d-block">Closed Orders</span>
+                            <h5 class="fw-bold mb-0 text-info" id="statTodayOrders">Loading...</h5>
+                        </div>
+                        <i class="mdi mdi-check-decagram-outline fs-24 text-info opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm border-0 border-start border-warning border-4 mb-0">
+                <div class="card-body p-2.5">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="text-muted fs-11 text-uppercase fw-semibold d-block">Today's Follow-ups</span>
+                            <h5 class="fw-bold mb-0 text-warning" id="statTodayFollowups">Loading...</h5>
+                        </div>
+                        <i class="mdi mdi-calendar-clock-outline fs-24 text-warning opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Chat Container -->
+    <div class="card shadow-sm border-0" style="min-height: 600px;">
+        <!-- Card Body: Message Stream -->
+        <div class="card-body d-flex flex-column p-0" style="height: calc(100vh - 310px); min-height: 480px;">
+            <!-- Message History Container -->
+            <div class="chat-conversation p-3 flex-grow-1 overflow-auto" id="chatStream" style="scroll-behavior: smooth;">
+                <!-- Initial Welcome Message from AI -->
+                <div class="d-flex align-items-start gap-2 mb-3">
+                    <div class="avatar-xs rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">
+                        <i class="mdi mdi-robot fs-16"></i>
+                    </div>
+                    <div class="card border-0 bg-light p-3 shadow-none mb-0" style="max-width: 85%; border-radius: 12px;">
+                        <div class="fw-semibold text-primary fs-12 mb-1">
+                            <i class="mdi mdi-sparkles me-1"></i>ClientOS Copilot • Live RAG Active
+                        </div>
+                        <div class="fs-14 text-dark ai-msg-content">
+                            Hello! I am your <strong>ClientOS AI Copilot</strong>. I have direct, real-time access to the CRM database via Groq.
+                            <br><br>
+                            You can ask me questions such as:
+                            <ul class="mb-0 ps-3 mt-1">
+                                <li><em>"What is the report today?"</em></li>
+                                <li><em>"How much did we earn today?"</em></li>
+                                <li><em>"Who is the top sales representative this month?"</em></li>
+                                <li><em>"What follow-ups are pending for today?"</em></li>
+                                <li><em>"Give me a breakdown of today's closed orders."</em></li>
+                            </ul>
+                        </div>
+                        <div class="text-muted fs-11 mt-1 text-end">Just now</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Suggestion Pills -->
+            <div class="px-3 py-2 bg-light border-top border-bottom d-flex align-items-center gap-1.5 overflow-auto text-nowrap">
+                <span class="fs-12 text-muted fw-semibold me-1"><i class="mdi mdi-lightning-bolt text-warning"></i> Quick:</span>
+                <button type="button" class="btn btn-sm btn-white border rounded-pill fs-12 px-2.5 py-1 quick-prompt-btn">
+                    📊 What is the report today?
+                </button>
+                <button type="button" class="btn btn-sm btn-white border rounded-pill fs-12 px-2.5 py-1 quick-prompt-btn">
+                    💰 How much did we earn today?
+                </button>
+                <button type="button" class="btn btn-sm btn-white border rounded-pill fs-12 px-2.5 py-1 quick-prompt-btn">
+                    🏆 Who is the top sales rep?
+                </button>
+                <button type="button" class="btn btn-sm btn-white border rounded-pill fs-12 px-2.5 py-1 quick-prompt-btn">
+                    📅 What are the pending follow-ups today?
+                </button>
+                <button type="button" class="btn btn-sm btn-white border rounded-pill fs-12 px-2.5 py-1 quick-prompt-btn">
+                    👥 Summarize today's leads
+                </button>
+            </div>
+
+            <!-- Chat Input Form -->
+            <div class="p-3 bg-white border-top">
+                <form id="chatForm" class="d-flex align-items-center gap-2">
+                    <div class="position-relative flex-grow-1">
+                        <input type="text" id="userInput" class="form-control form-control-lg fs-14 py-2.5 ps-3 pe-5 rounded-pill border" placeholder="Ask anything about today's reports, earnings, sales, leads, clients..." autocomplete="off" required>
+                    </div>
+                    <button type="submit" id="btnSend" class="btn btn-primary rounded-pill px-4 py-2.5 d-flex align-items-center gap-1.5 flex-shrink-0">
+                        <span class="fw-semibold">Send</span>
+                        <i class="mdi mdi-send fs-14"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Chat Styles */
+.ai-msg-content table {
+    width: 100%;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    border-collapse: collapse;
+    background: #ffffff;
+    font-size: 13px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.ai-msg-content table th, 
+.ai-msg-content table td {
+    padding: 6px 10px;
+    border: 1px solid #e2e8f0;
+}
+.ai-msg-content table th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+}
+.user-msg-bubble {
+    background: #0d6efd;
+    color: #ffffff;
+    border-radius: 14px 14px 2px 14px;
+    max-width: 75%;
+}
+.ai-msg-bubble {
+    background: #f8fafc;
+    color: #1e293b;
+    border-radius: 14px 14px 14px 2px;
+    max-width: 88%;
+    border: 1px solid #e2e8f0;
+}
+[data-bs-theme="dark"] .ai-msg-bubble {
+    background: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+}
+[data-bs-theme="dark"] .ai-msg-content table {
+    background: #0f172a;
+    color: #f8fafc;
+}
+[data-bs-theme="dark"] .ai-msg-content table th {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+[data-bs-theme="dark"] .ai-msg-content table td {
+    border-color: #334155;
+}
+</style>
+
+<!-- Markdown Parser CDN -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const chatStream = document.getElementById("chatStream");
+    const chatForm = document.getElementById("chatForm");
+    const userInput = document.getElementById("userInput");
+    const btnSend = document.getElementById("btnSend");
+    const btnClearChat = document.getElementById("btnClearChat");
+    const btnRefreshStats = document.getElementById("btnRefreshStats");
+
+    let conversationHistory = [];
+
+    // Fetch and populate top quick stats
+    function loadQuickStats() {
+        fetch("/api/ai/quick-stats")
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById("statTodaySales").textContent = data.today_sales;
+                    document.getElementById("statTodayLeads").textContent = data.today_leads;
+                    document.getElementById("statTodayOrders").textContent = data.today_orders;
+                    document.getElementById("statTodayFollowups").textContent = data.today_followups;
+                }
+            })
+            .catch(err => console.error("Failed to load quick stats:", err));
+    }
+    loadQuickStats();
+    btnRefreshStats.addEventListener("click", loadQuickStats);
+
+    // Scroll to bottom helper
+    function scrollToBottom() {
+        chatStream.scrollTop = chatStream.scrollHeight;
+    }
+
+    // Append User Message Bubble
+    function appendUserMessage(text) {
+        const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const div = document.createElement("div");
+        div.className = "d-flex justify-content-end mb-3";
+        div.innerHTML = `
+            <div class="user-msg-bubble p-3 shadow-sm">
+                <div class="fs-14">${escapeHtml(text)}</div>
+                <div class="text-white-50 fs-11 mt-1 text-end">${timeNow}</div>
+            </div>
+        `;
+        chatStream.appendChild(div);
+        scrollToBottom();
+    }
+
+    // Append AI Message Bubble
+    function appendAiMessage(rawMarkdown, metadata = {}) {
+        const timeNow = metadata.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const modelName = metadata.model || "Groq LLM";
+        const latency = metadata.latency_seconds ? ` • ${metadata.latency_seconds}s` : "";
+
+        // Parse markdown using marked
+        let formattedHtml = rawMarkdown;
+        try {
+            if (typeof marked !== "undefined") {
+                formattedHtml = marked.parse(rawMarkdown);
+            }
+        } catch (e) {
+            console.error("Marked parsing error:", e);
+        }
+
+        const div = document.createElement("div");
+        div.className = "d-flex align-items-start gap-2 mb-3";
+        div.innerHTML = `
+            <div class="avatar-xs rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">
+                <i class="mdi mdi-robot fs-16"></i>
+            </div>
+            <div class="ai-msg-bubble p-3 shadow-sm mb-0">
+                <div class="d-flex align-items-center justify-content-between mb-1 border-bottom pb-1">
+                    <span class="fw-semibold text-primary fs-11">
+                        <i class="mdi mdi-check-decagram text-success me-1"></i>ClientOS Copilot
+                    </span>
+                    <span class="badge bg-light text-muted border fs-10">${modelName}${latency}</span>
+                </div>
+                <div class="fs-14 ai-msg-content">${formattedHtml}</div>
+                <div class="text-muted fs-11 mt-1 text-end">${timeNow}</div>
+            </div>
+        `;
+        chatStream.appendChild(div);
+        scrollToBottom();
+    }
+
+    // Append Typing Indicator
+    function showTypingIndicator() {
+        const div = document.createElement("div");
+        div.id = "typingIndicator";
+        div.className = "d-flex align-items-start gap-2 mb-3";
+        div.innerHTML = `
+            <div class="avatar-xs rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">
+                <i class="mdi mdi-robot fs-16"></i>
+            </div>
+            <div class="card border-0 bg-light p-2.5 shadow-none mb-0 rounded-pill">
+                <div class="d-flex align-items-center gap-2 px-2 text-muted fs-12">
+                    <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
+                    <span>Analyzing CRM database & compiling answer...</span>
+                </div>
+            </div>
+        `;
+        chatStream.appendChild(div);
+        scrollToBottom();
+    }
+
+    function removeTypingIndicator() {
+        const ind = document.getElementById("typingIndicator");
+        if (ind) ind.remove();
+    }
+
+    // Escape HTML helper
+    function escapeHtml(text) {
+        const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+        return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    // Send Message Handler
+    function sendMessage(text) {
+        const query = text.trim();
+        if (!query) return;
+
+        appendUserMessage(query);
+        conversationHistory.push({ role: "user", content: query });
+        userInput.value = "";
+        userInput.disabled = true;
+        btnSend.disabled = true;
+        showTypingIndicator();
+
+        fetch("/api/ai/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                message: query,
+                history: conversationHistory
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            removeTypingIndicator();
+            userInput.disabled = false;
+            btnSend.disabled = false;
+            userInput.focus();
+
+            if (data.success) {
+                appendAiMessage(data.response, {
+                    model: data.model,
+                    latency_seconds: data.latency_seconds,
+                    timestamp: data.timestamp
+                });
+                conversationHistory.push({ role: "assistant", content: data.response });
+            } else {
+                appendAiMessage(`⚠️ **Error:** ${data.message || data.response || "Failed to retrieve response."}`);
+            }
+        })
+        .catch(err => {
+            removeTypingIndicator();
+            userInput.disabled = false;
+            btnSend.disabled = false;
+            userInput.focus();
+            appendAiMessage(`⚠️ **Network Error:** Could not contact the server (${err.message}).`);
+        });
+    }
+
+    chatForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        sendMessage(userInput.value);
+    });
+
+    // Quick prompt pills
+    document.querySelectorAll(".quick-prompt-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+            const prompt = this.textContent.trim().replace(/^[^\w]+/, "").trim();
+            sendMessage(prompt);
+        });
+    });
+
+    // Clear chat
+    btnClearChat.addEventListener("click", function () {
+        if (confirm("Clear current chat history?")) {
+            conversationHistory = [];
+            chatStream.innerHTML = `
+                <div class="d-flex align-items-start gap-2 mb-3">
+                    <div class="avatar-xs rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">
+                        <i class="mdi mdi-robot fs-16"></i>
+                    </div>
+                    <div class="card border-0 bg-light p-3 shadow-none mb-0" style="max-width: 85%; border-radius: 12px;">
+                        <div class="fw-semibold text-primary fs-12 mb-1">
+                            <i class="mdi mdi-sparkles me-1"></i>ClientOS Copilot • Live RAG Active
+                        </div>
+                        <div class="fs-14 text-dark">
+                            Chat cleared. How can I help you today?
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    });
+});
+</script>
+{% endblock %}

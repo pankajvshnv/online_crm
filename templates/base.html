@@ -1581,6 +1581,12 @@
         </div>
     </div>
 
+    <!-- Global ClientOS AI Copilot (Groq RAG Floating Bot) -->
+    {% if session.get('user_uuid') %}
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    {% include "partials/ai_floating_bot.html" %}
+    {% endif %}
+
     {% block extra_js %}{% endblock %}
 </body>
 

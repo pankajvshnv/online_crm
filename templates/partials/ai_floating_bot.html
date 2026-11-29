@@ -1,0 +1,199 @@
+<!-- Floating AI Chatbot Widget (Groq RAG Copilot) -->
+<div id="floatingAiWidget" style="position: fixed; bottom: 24px; right: 24px; z-index: 1045;">
+    <!-- Floating Trigger Button -->
+    <button type="button" id="btnToggleAiFloat" class="btn btn-primary rounded-pill shadow-lg d-flex align-items-center gap-2 px-3 py-2.5" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); border: none; box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45) !important; transition: all 0.25s ease;" title="Ask ClientOS AI Copilot">
+        <div class="position-relative">
+            <i class="mdi mdi-robot-excited-outline fs-20 text-white"></i>
+            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle" style="margin-top: -2px; margin-left: -2px;">
+                <span class="visually-hidden">Live</span>
+            </span>
+        </div>
+        <span class="fw-semibold text-white fs-13 d-none d-sm-inline">Ask CRM AI</span>
+    </button>
+
+    <!-- Floating Chat Window Card -->
+    <div id="aiFloatingCard" class="card shadow-lg border-0 d-none" style="position: absolute; bottom: 60px; right: 0; width: 380px; max-width: calc(100vw - 32px); height: 530px; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.25) !important;">
+        <!-- Header -->
+        <div class="card-header text-white py-2.5 px-3 d-flex align-items-center justify-content-between border-0" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);">
+            <div class="d-flex align-items-center gap-2">
+                <div class="avatar-xs rounded-circle bg-white text-primary d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">
+                    <i class="mdi mdi-robot fs-16"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 fw-bold fs-13 text-white">ClientOS Copilot</h6>
+                    <small class="text-white-50 fs-10 d-block" style="margin-top: -2px;">
+                        <span class="text-success fw-bold">●</span> Groq RAG • Live Database
+                    </small>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+                <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-sm btn-icon text-white p-1" title="Open Fullscreen Assistant">
+                    <i class="mdi mdi-open-in-new fs-15"></i>
+                </a>
+                <button type="button" class="btn btn-sm btn-icon text-white p-1" id="btnCloseAiFloat" aria-label="Close">
+                    <i class="mdi mdi-close fs-16"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat History Stream -->
+        <div class="card-body p-2.5 overflow-auto flex-grow-1" id="aiFloatStream" style="background: #f8fafc; font-size: 13px; scroll-behavior: smooth;">
+            <div class="d-flex align-items-start gap-1.5 mb-2">
+                <div class="avatar-xs rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 24px; height: 24px;">
+                    <i class="mdi mdi-robot fs-13"></i>
+                </div>
+                <div class="bg-white p-2 rounded shadow-sm border" style="max-width: 88%;">
+                    <div class="fw-semibold text-primary fs-11 mb-0.5">Live CRM AI</div>
+                    Hi! Ask me anything about today's reports, earnings, sales orders, followups, or leads.
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Prompts Strip -->
+        <div class="px-2 py-1.5 bg-light border-top border-bottom d-flex align-items-center gap-1 overflow-auto text-nowrap" style="font-size: 11px;">
+            <button type="button" class="btn btn-xs btn-white border rounded-pill py-0.5 px-2 float-quick-btn">
+                📊 Today's report?
+            </button>
+            <button type="button" class="btn btn-xs btn-white border rounded-pill py-0.5 px-2 float-quick-btn">
+                💰 Today's earnings?
+            </button>
+            <button type="button" class="btn btn-xs btn-white border rounded-pill py-0.5 px-2 float-quick-btn">
+                🏆 Top sales rep?
+            </button>
+            <button type="button" class="btn btn-xs btn-white border rounded-pill py-0.5 px-2 float-quick-btn">
+                📅 Pending followups?
+            </button>
+        </div>
+
+        <!-- Chat Input Footer -->
+        <div class="card-footer p-2 bg-white border-top">
+            <form id="aiFloatForm" class="d-flex align-items-center gap-1.5">
+                <input type="text" id="aiFloatInput" class="form-control form-control-sm rounded-pill fs-12 px-3 border" placeholder="Ask about today's report, sales, leads..." autocomplete="off" required>
+                <button type="submit" id="btnAiFloatSend" class="btn btn-sm btn-primary rounded-circle d-flex align-items-center justify-content-center p-0 flex-shrink-0" style="width: 32px; height: 32px; background: #4f46e5; border: none;">
+                    <i class="mdi mdi-send fs-13 text-white"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    var btnToggle = document.getElementById("btnToggleAiFloat");
+    var btnClose = document.getElementById("btnCloseAiFloat");
+    var card = document.getElementById("aiFloatingCard");
+    var form = document.getElementById("aiFloatForm");
+    var input = document.getElementById("aiFloatInput");
+    var stream = document.getElementById("aiFloatStream");
+    var btnSend = document.getElementById("btnAiFloatSend");
+    var history = [];
+
+    if (!btnToggle || !card) return;
+
+    btnToggle.addEventListener("click", function() {
+        card.classList.toggle("d-none");
+        if (!card.classList.contains("d-none")) {
+            input.focus();
+            stream.scrollTop = stream.scrollHeight;
+        }
+    });
+
+    btnClose.addEventListener("click", function() {
+        card.classList.add("d-none");
+    });
+
+    function scrollStream() {
+        stream.scrollTop = stream.scrollHeight;
+    }
+
+    function appendUser(txt) {
+        var div = document.createElement("div");
+        div.className = "d-flex justify-content-end mb-2";
+        div.innerHTML = '<div class="bg-primary text-white p-2 rounded shadow-sm" style="max-width: 82%; border-radius: 10px 10px 2px 10px !important;">' + escapeHtml(txt) + '</div>';
+        stream.appendChild(div);
+        scrollStream();
+    }
+
+    function appendAi(markdown) {
+        var html = markdown;
+        try {
+            if (typeof marked !== "undefined") {
+                html = marked.parse(markdown);
+            }
+        } catch(e) {}
+        var div = document.createElement("div");
+        div.className = "d-flex align-items-start gap-1.5 mb-2";
+        div.innerHTML = '<div class="avatar-xs rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 24px; height: 24px;"><i class="mdi mdi-robot fs-13"></i></div>' +
+                        '<div class="bg-white p-2 rounded shadow-sm border ai-msg-content" style="max-width: 88%; border-radius: 10px 10px 10px 2px !important;">' + html + '</div>';
+        stream.appendChild(div);
+        scrollStream();
+    }
+
+    function showLoading() {
+        var div = document.createElement("div");
+        div.id = "aiFloatLoading";
+        div.className = "d-flex align-items-start gap-1.5 mb-2 text-muted fs-11";
+        div.innerHTML = '<span class="spinner-border spinner-border-sm text-primary" style="width: 14px; height: 14px;"></span> Thinking...';
+        stream.appendChild(div);
+        scrollStream();
+    }
+
+    function hideLoading() {
+        var el = document.getElementById("aiFloatLoading");
+        if (el) el.remove();
+    }
+
+    function escapeHtml(t) {
+        var m = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'};
+        return t.replace(/[&<>"']/g, function(k){ return m[k]; });
+    }
+
+    function sendQuery(q) {
+        q = q.trim();
+        if (!q) return;
+        appendUser(q);
+        history.push({role: "user", content: q});
+        input.value = "";
+        input.disabled = true;
+        btnSend.disabled = true;
+        showLoading();
+
+        fetch("/api/ai/chat", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({message: q, history: history})
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            hideLoading();
+            input.disabled = false;
+            btnSend.disabled = false;
+            input.focus();
+            if (data.success) {
+                appendAi(data.response);
+                history.push({role: "assistant", content: data.response});
+            } else {
+                appendAi("⚠️ " + (data.message || data.response || "Error contacting AI."));
+            }
+        })
+        .catch(function(err) {
+            hideLoading();
+            input.disabled = false;
+            btnSend.disabled = false;
+            appendAi("⚠️ Network error: " + err.message);
+        });
+    }
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        sendQuery(input.value);
+    });
+
+    document.querySelectorAll(".float-quick-btn").forEach(function(b) {
+        b.addEventListener("click", function() {
+            var txt = this.textContent.trim().replace(/^[^\w]+/, "").trim();
+            sendQuery(txt);
+        });
+    });
+})();
+</script>

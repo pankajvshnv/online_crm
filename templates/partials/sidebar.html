@@ -2,6 +2,9 @@
     ('dashboard', 'compass-outline', 'Dashboard', [
         ('dashboard', 'Monthly Sales Dashboard')
     ]),
+    ('ai_assistant', 'bulb-outline', 'AI Copilot (Groq)', [
+        ('ai_assistant_page', 'AI Copilot')
+    ]),
     ('add_lead', 'person-add-outline', 'Add Lead', [
         ('add_lead', 'Add Lead')
     ]),
@@ -60,9 +63,9 @@
             <ul class="left-menu list-unstyled" id="side-menu">
                 {% for group, icon, label, items in menu %}
                 {% set is_group_active = (active_group == group) or (group == 'payments' and (active_group == 'payments' or request.path.startswith('/payments') or request.path.startswith('/leads/create-sales-order') or request.path.startswith('/leads/edit-sales-order'))) or (group == 'settings' and (active_group == 'settings' or request.path.startswith('/settings'))) or (group == 'operations' and (active_group == 'operations' or request.path.startswith('/leads/bulk-upload') or request.path.startswith('/leads/paste-leads'))) or (group == 'reports' and (active_group == 'reports' or request.path.startswith('/reports') or request.path.startswith('/leads/lead-operation'))) %}
-                {% if group == 'dashboard' or group == 'clients' or group == 'payments' or group == 'team' or (group == 'add_lead' and has_permission('leads', 'add')) or (group == 'all_leads' and has_permission('leads', 'view')) or has_permission(group, 'view') or (group == 'reports' and (has_permission('reports', 'view') or has_permission('reports', 'lead_report') or has_permission('reports', 'sales_report') or has_permission('reports', 'employee_report') or has_permission('reports', 'user_report') or has_permission('operations', 'lead_monitor'))) or (group == 'operations' and (has_permission('operations', 'view') or has_permission('operations', 'upload_leads') or has_permission('operations', 'paste_leads'))) %}
+                {% if group == 'dashboard' or group == 'ai_assistant' or group == 'clients' or group == 'payments' or group == 'team' or (group == 'add_lead' and has_permission('leads', 'add')) or (group == 'all_leads' and has_permission('leads', 'view')) or has_permission(group, 'view') or (group == 'reports' and (has_permission('reports', 'view') or has_permission('reports', 'lead_report') or has_permission('reports', 'sales_report') or has_permission('reports', 'employee_report') or has_permission('reports', 'user_report') or has_permission('operations', 'lead_monitor'))) or (group == 'operations' and (has_permission('operations', 'view') or has_permission('operations', 'upload_leads') or has_permission('operations', 'paste_leads'))) %}
                 <li class="{{ 'mm-active' if is_group_active else '' }}">
-                    {% if group in ['dashboard', 'handbook', 'followups', 'clients', 'payments', 'team', 'settings', 'add_lead', 'all_leads', 'contacts'] %}
+                    {% if group in ['dashboard', 'ai_assistant', 'handbook', 'followups', 'clients', 'payments', 'team', 'settings', 'add_lead', 'all_leads', 'contacts'] %}
                     <a href="{{ url_for(items[0][0]) }}" class="{{ 'active' if is_group_active else '' }} d-flex align-items-center">
                         <i data-eva="{{ icon }}"></i>
                         <span>{{ label }}</span>
