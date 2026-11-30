@@ -1,5 +1,6 @@
 import datetime
 import os
+import re
 import sys
 basedir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if basedir not in sys.path:
@@ -9,6 +10,27 @@ import pymysql
 from decimal import Decimal
 from config import Config
 from groq import Groq
+
+def remove_emojis(text):
+    if not text:
+        return ""
+    emoji_pattern = re.compile(
+        "["
+        "\U0001F600-\U0001F64F"
+        "\U0001F300-\U0001F5FF"
+        "\U0001F680-\U0001F6FF"
+        "\U0001F1E0-\U0001F1FF"
+        "\U00002702-\U000027B0"
+        "\U000024C2-\U0001F251"
+        "\U0001F900-\U0001F9FF"
+        "\U0001FA00-\U0001FA6F"
+        "\U0001FA70-\U0001FAFF"
+        "\U00002600-\U000026FF"
+        "]+", flags=re.UNICODE
+    )
+    cleaned = emoji_pattern.sub('', text)
+    # Also strip double spaces left by removed emojis
+    return re.sub(r' +', ' ', cleaned).strip()
 
 def get_db_connection():
     try:
@@ -307,7 +329,7 @@ CRITICAL INSTRUCTIONS:
                 max_tokens=1500,
             )
             elapsed = (datetime.datetime.now() - start_time).total_seconds()
-            reply_text = completion.choices[0].message.content
+            reply_text = remove_emojis(completion.choices[0].message.content)
 
             return {
                 "success": True,
